@@ -132,6 +132,8 @@
   const chatPanel = document.getElementById('chatPanel');
   const chatClose = document.getElementById('chatClose');
   const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
 
   function setChatOpen(open) {
     if (!chatPanel || !chatToggle) return;
@@ -142,41 +144,88 @@
 
   if (chatToggle) chatToggle.addEventListener('click', () => setChatOpen(!(chatPanel && chatPanel.classList.contains('is-open'))));
   if (chatClose) chatClose.addEventListener('click', () => setChatOpen(false));
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setChatOpen(false);
+  });
+
+  function getChatIntent(question) {
+    const text = question.toLowerCase();
+    if (/\b(price|prices|pricing|cost|costs|budget|quote|how much)\b/.test(text)) return 'pricing';
+    if (/\b(book|booking|call|meeting|speak|consult|appointment)\b/.test(text)) return 'booking';
+    if (/\b(how long|timeline|when|deadline|launch date)\b/.test(text)) return 'timeline';
+    if (/\b(seo|marketing|audit|branding|social|automation|optimisation|optimization|cro|growth)\b/.test(text)) return 'growth';
+    if (/\b(website|web site|site|shop|store|shopify|wordpress|wix|squarespace|godaddy|etsy|build|design|redesign|refresh|rebuild|develop)\b/.test(text)) return 'services';
+    return 'other';
+  }
+
+  function respondToChat(question, chosenIntent) {
+    if (!chatMessages) return;
+    const userMessage = document.createElement('p');
+    userMessage.className = 'chat-message chat-message--user';
+    userMessage.textContent = question;
+    chatMessages.appendChild(userMessage);
+
+    const intent = chosenIntent || getChatIntent(question);
+    const botMessage = document.createElement('p');
+    botMessage.className = 'chat-message chat-message--bot';
+
+    if (intent === 'services') {
+      botMessage.append('We create custom business websites and online stores on Shopify, WordPress, Wix, Squarespace, GoDaddy and Etsy. ');
+      const workLink = document.createElement('a');
+      workLink.href = '#work';
+      workLink.textContent = 'See our work';
+      botMessage.append(workLink, ' or ');
+      const servicesLink = document.createElement('a');
+      servicesLink.href = '#services';
+      servicesLink.textContent = 'explore services';
+      botMessage.append(servicesLink, '.');
+    } else if (intent === 'pricing') {
+      const currency = currencySelect ? currencySelect.value : 'GBP';
+      botMessage.textContent = 'Starting prices: custom websites ' + formatPrice(2500, currency) + ', Shopify builds ' + formatPrice(1800, currency) + ', SEO audits ' + formatPrice(450, currency) + ', and marketing support ' + formatPrice(600, currency) + '/month. Final pricing depends on scope.';
+    } else if (intent === 'timeline') {
+      botMessage.textContent = 'Timelines depend on the project scope, integrations and how soon content is ready. We agree a clear scope and launch timeline before work starts.';
+    } else if (intent === 'growth') {
+      botMessage.textContent = 'We can help with SEO audits, e-commerce marketing, branding, social media and automation. Tell us what you want to improve and we’ll recommend a focused next step.';
+    } else if (intent === 'booking') {
+      botMessage.append('Book a call with me, or ');
+      const bookingLink = document.createElement('a');
+      bookingLink.href = 'https://cal.boardy.ai/olawale-oriyomi-52ba90289';
+      bookingLink.target = '_blank';
+      bookingLink.rel = 'noopener noreferrer';
+      bookingLink.textContent = 'choose a 20-minute time';
+      botMessage.append(bookingLink, '. You can also ');
+      const emailLink = document.createElement('a');
+      emailLink.href = 'mailto:architectthestrategic@gmail.com';
+      emailLink.textContent = 'email us';
+      botMessage.append(emailLink, '.');
+    } else {
+      botMessage.append('I can help with services, pricing, project timelines, SEO or booking a call. Or ');
+      const contactLink = document.createElement('a');
+      contactLink.href = '#contact';
+      contactLink.textContent = 'send us your question';
+      botMessage.append(contactLink, ' and we’ll get back to you.');
+    }
+
+    chatMessages.appendChild(botMessage);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
 
   document.querySelectorAll('[data-chat-answer]').forEach((button) => {
     button.addEventListener('click', () => {
-      if (!chatMessages) return;
-      const question = button.textContent.trim();
-      const userMessage = document.createElement('p');
-      userMessage.className = 'chat-message chat-message--user';
-      userMessage.textContent = question;
-      chatMessages.appendChild(userMessage);
-
-      const botMessage = document.createElement('p');
-      botMessage.className = 'chat-message chat-message--bot';
-      const answer = button.dataset.chatAnswer;
-      if (answer === 'services') {
-        botMessage.textContent = 'We build custom business websites and projects on Shopify, WordPress, Wix, Squarespace, GoDaddy and Etsy. You can review the options in the Services section.';
-      } else if (answer === 'pricing') {
-        const currency = currencySelect ? currencySelect.value : 'GBP';
-        botMessage.textContent = 'Starting points are ' + formatPrice(2500, currency) + ' for custom websites, ' + formatPrice(1800, currency) + ' for Shopify, ' + formatPrice(450, currency) + ' for audits, and ' + formatPrice(600, currency) + '/month for marketing support. We confirm a fixed quote after discovery.';
-      } else {
-        botMessage.append('Book a call with me, or ');
-        const bookingLink = document.createElement('a');
-        bookingLink.href = 'https://cal.boardy.ai/olawale-oriyomi-52ba90289';
-        bookingLink.target = '_blank';
-        bookingLink.rel = 'noopener noreferrer';
-        bookingLink.textContent = 'choose a 20-minute time';
-        botMessage.append(bookingLink, '. For project details, ');
-        const emailLink = document.createElement('a');
-        emailLink.href = 'mailto:architectthestrategic@gmail.com';
-        emailLink.textContent = 'email us';
-        botMessage.append(emailLink, '.');
-      }
-      chatMessages.appendChild(botMessage);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      respondToChat(button.textContent.trim(), button.dataset.chatAnswer);
     });
   });
+
+  if (chatForm && chatInput) {
+    chatForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const question = chatInput.value.trim();
+      if (!question) return;
+      respondToChat(question);
+      chatInput.value = '';
+      chatInput.focus();
+    });
+  }
 
   function setActiveNav() {
     const scrollY = window.scrollY + 140;
@@ -345,6 +394,50 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !proofLightbox.hidden) closeProofLightbox();
+    });
+  }
+
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewStatus = document.getElementById('reviewStatus');
+  const reviewSubmitButton = reviewForm ? reviewForm.querySelector('button[type="submit"]') : null;
+
+  if (reviewForm && reviewStatus) {
+    reviewForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!reviewForm.reportValidity()) return;
+
+      const originalLabel = reviewSubmitButton ? reviewSubmitButton.textContent : '';
+      if (reviewSubmitButton) {
+        reviewSubmitButton.disabled = true;
+        reviewSubmitButton.textContent = 'Sending…';
+      }
+      reviewStatus.textContent = '';
+      reviewStatus.className = 'form-status';
+
+      try {
+        const response = await fetch(reviewForm.action, {
+          method: 'POST',
+          body: new FormData(reviewForm),
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+          throw new Error(result.message || 'Review submission was not accepted');
+        }
+
+        reviewForm.reset();
+        reviewStatus.textContent = 'Thank you! Your review has been sent privately for review before publication.';
+        reviewStatus.className = 'form-status is-success';
+      } catch (error) {
+        console.error('Unable to submit customer review:', error);
+        reviewStatus.textContent = 'We could not send your review just now. Please try again or email architectthestrategic@gmail.com.';
+        reviewStatus.className = 'form-status is-error';
+      } finally {
+        if (reviewSubmitButton) {
+          reviewSubmitButton.disabled = false;
+          reviewSubmitButton.textContent = originalLabel || 'Submit review';
+        }
+      }
     });
   }
 

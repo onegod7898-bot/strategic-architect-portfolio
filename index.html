@@ -861,6 +861,55 @@
             </footer>
           </blockquote>
         </div>
+        <div class="review-invite reveal">
+          <div class="review-invite__copy">
+            <h3>Worked with us?</h3>
+            <p>Share an honest review of your experience. We’ll review submissions and ask your permission before featuring anything publicly. Your email address will stay private.</p>
+          </div>
+          <form class="contact-form review-form" id="reviewForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="40e0d725-d40f-46a4-b90c-0745b564bf63">
+            <input type="hidden" name="subject" value="New client review — The Strategic Architect">
+            <input type="hidden" name="from_name" value="Strategic Architect review form">
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="review-form__grid">
+              <div class="form-row">
+                <label for="reviewName">Your name</label>
+                <input id="reviewName" name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Your name">
+              </div>
+              <div class="form-row">
+                <label for="reviewEmail">Email (private)</label>
+                <input id="reviewEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <div class="review-form__grid">
+              <div class="form-row">
+                <label for="reviewBusiness">Business or website (optional)</label>
+                <input id="reviewBusiness" name="business" type="text" maxlength="120" placeholder="Business name or website">
+              </div>
+              <div class="form-row">
+                <label for="reviewRating">Your rating</label>
+                <select id="reviewRating" name="rating" required>
+                  <option value="">Choose a rating</option>
+                  <option value="5 stars">★★★★★ — Excellent</option>
+                  <option value="4 stars">★★★★☆ — Very good</option>
+                  <option value="3 stars">★★★☆☆ — Good</option>
+                  <option value="2 stars">★★☆☆☆ — Could be better</option>
+                  <option value="1 star">★☆☆☆☆ — Needs improvement</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="reviewMessage">Your review</label>
+              <textarea id="reviewMessage" name="review" required maxlength="2000" placeholder="What was it like working with us?"></textarea>
+            </div>
+            <label class="review-consent">
+              <input type="checkbox" name="publication_permission" value="Yes, contact me to confirm" required>
+              <span>I’m happy to be contacted to confirm permission before this review is published. My review will not be published automatically.</span>
+            </label>
+            <button type="submit" class="btn btn--gold review-form__submit">Submit review</button>
+            <p class="form-status" id="reviewStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -1032,21 +1081,29 @@
     <section class="chat-panel" id="chatPanel" aria-label="Website chat" aria-hidden="true">
       <header class="chat-panel__head">
         <div>
-          <strong>The Strategic Architect</strong>
-          <span>Quick answers to common questions</span>
+          <strong>Website assistant</strong>
+          <span>Quick answers about your project</span>
         </div>
         <button type="button" id="chatClose" aria-label="Close chat">×</button>
       </header>
       <div class="chat-messages" id="chatMessages" aria-live="polite">
-        <p class="chat-message chat-message--bot">Hi! Tell me what you need, and I’ll point you in the right direction.</p>
+        <p class="chat-message chat-message--bot">Hi! What can I help you with today?</p>
       </div>
-      <div class="chat-options" aria-label="Choose a question">
-        <button type="button" data-chat-answer="services">What can you build?</button>
-        <button type="button" data-chat-answer="pricing">What are your starting prices?</button>
-        <button type="button" data-chat-answer="booking">How do I book a call?</button>
+      <div class="chat-options" aria-label="Suggested questions">
+        <button type="button" data-chat-answer="services">I need a website</button>
+        <button type="button" data-chat-answer="pricing">How much does it cost?</button>
+        <button type="button" data-chat-answer="timeline">How long will it take?</button>
+        <button type="button" data-chat-answer="booking">I’d like to book a call</button>
       </div>
+      <form class="chat-input" id="chatForm">
+        <label class="sr-only" for="chatInput">Ask a question</label>
+        <input id="chatInput" name="question" type="text" maxlength="300" autocomplete="off" placeholder="Type your question…" required>
+        <button type="submit" aria-label="Send question">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
     </section>
-    <button type="button" class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel" aria-label="Open website chat">
+    <button type="button" class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel" aria-label="Open chat">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
     </button>
   </div>
