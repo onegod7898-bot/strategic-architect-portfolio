@@ -32,7 +32,6 @@
     function googleTranslateElementInit() {
       new google.translate.TranslateElement({
         pageLanguage: "en",
-        includedLanguages: "ar,bn,fr,de,ha,hi,id,it,ja,ko,pt,ru,es,sw,tr,ur,vi,zh-CN",
         layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
         autoDisplay: false
       }, "google_translate_element");
@@ -102,10 +101,116 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="translate-widget" aria-label="Choose website language">
+  <label class="translate-widget" for="languageSelect">
     <span class="translate-widget__label">Language</span>
-    <div id="google_translate_element"></div>
-  </div>
+    <select id="languageSelect" aria-label="Choose website language">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+      <option value="sq">Shqip</option>
+      <option value="am">አማርኛ</option>
+      <option value="hy">Հայերեն</option>
+      <option value="az">Azərbaycanca</option>
+      <option value="bn">বাংলা</option>
+      <option value="eu">Euskara</option>
+      <option value="be">Беларуская</option>
+      <option value="bs">Bosanski</option>
+      <option value="bg">Български</option>
+      <option value="ca">Català</option>
+      <option value="ceb">Cebuano</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="co">Corsu</option>
+      <option value="hr">Hrvatski</option>
+      <option value="cs">Čeština</option>
+      <option value="da">Dansk</option>
+      <option value="nl">Nederlands</option>
+      <option value="eo">Esperanto</option>
+      <option value="et">Eesti</option>
+      <option value="tl">Filipino</option>
+      <option value="fi">Suomi</option>
+      <option value="fr">Français</option>
+      <option value="fy">Frysk</option>
+      <option value="gl">Galego</option>
+      <option value="ka">ქართული</option>
+      <option value="de">Deutsch</option>
+      <option value="el">Ελληνικά</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="ha">Hausa</option>
+      <option value="ht">Kreyòl Ayisyen</option>
+      <option value="iw">עברית</option>
+      <option value="hi">हिन्दी</option>
+      <option value="hu">Magyar</option>
+      <option value="is">Íslenska</option>
+      <option value="ig">Igbo</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="ga">Gaeilge</option>
+      <option value="it">Italiano</option>
+      <option value="jv">Basa Jawa</option>
+      <option value="ja">日本語</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="kk">Қазақша</option>
+      <option value="km">ខ្មែរ</option>
+      <option value="ko">한국어</option>
+      <option value="ku">Kurdî</option>
+      <option value="ky">Кыргызча</option>
+      <option value="lo">ລາວ</option>
+      <option value="la">Latina</option>
+      <option value="lv">Latviešu</option>
+      <option value="lt">Lietuvių</option>
+      <option value="lb">Lëtzebuergesch</option>
+      <option value="mk">Македонски</option>
+      <option value="mg">Malagasy</option>
+      <option value="ms">Bahasa Melayu</option>
+      <option value="ml">മലയാളം</option>
+      <option value="mt">Malti</option>
+      <option value="mi">Māori</option>
+      <option value="mr">मराठी</option>
+      <option value="mn">Монгол</option>
+      <option value="my">မြန်မာ</option>
+      <option value="ne">नेपाली</option>
+      <option value="no">Norsk</option>
+      <option value="ny">Chichewa</option>
+      <option value="or">ଓଡ଼ିଆ</option>
+      <option value="ps">پښتو</option>
+      <option value="fa">فارسی</option>
+      <option value="pl">Polski</option>
+      <option value="pt">Português</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="ro">Română</option>
+      <option value="ru">Русский</option>
+      <option value="sm">Gagana Sāmoa</option>
+      <option value="gd">Gàidhlig</option>
+      <option value="sr">Српски</option>
+      <option value="st">Sesotho</option>
+      <option value="sn">Shona</option>
+      <option value="sd">سنڌي</option>
+      <option value="si">සිංහල</option>
+      <option value="sk">Slovenčina</option>
+      <option value="sl">Slovenščina</option>
+      <option value="so">Soomaali</option>
+      <option value="es">Español</option>
+      <option value="su">Basa Sunda</option>
+      <option value="sv">Svenska</option>
+      <option value="sw">Kiswahili</option>
+      <option value="tg">Тоҷикӣ</option>
+      <option value="ta">தமிழ்</option>
+      <option value="te">తెలుగు</option>
+      <option value="th">ไทย</option>
+      <option value="tr">Türkçe</option>
+      <option value="tk">Türkmençe</option>
+      <option value="uk">Українська</option>
+      <option value="ur">اردو</option>
+      <option value="ug">ئۇيغۇرچە</option>
+      <option value="uz">Oʻzbekcha</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="cy">Cymraeg</option>
+      <option value="xh">isiXhosa</option>
+      <option value="yi">ייִדיש</option>
+      <option value="yo">Yorùbá</option>
+      <option value="zh-CN">中文</option>
+      <option value="zu">isiZulu</option>
+    </select>
+  </label>
+  <div id="google_translate_element" class="translate-source" aria-hidden="true"></div>
 
   <header class="hdr" id="siteHeader">
     <div class="wrap hdr__inner">
@@ -133,12 +238,12 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="wrap hero__layout">
         <div class="hero__copy reveal">
-          <p class="eyebrow">E-commerce · Strategy · Digital</p>
-          <h1>We build and rebuild Shopify stores for <span class="line-gold">fashion, home and lifestyle brands.</span></h1>
-          <p class="hero__sub">50+ stores delivered, live in the UK, US and Europe. Fixed scope, fixed price, and you work directly with the person doing the work.</p>
+          <p class="eyebrow">Websites · Shopify · E-commerce · Digital</p>
+          <h1>We design and build websites for <span class="line-gold">ambitious brands ready to grow.</span></h1>
+          <p class="hero__sub">Custom websites and e-commerce builds across Shopify, WordPress, Wix, Squarespace and more. Fixed scope, fixed price, and you work directly with the person doing the work.</p>
           <div class="hero__cta">
             <a class="btn btn--gold" href="#work">See the work</a>
-            <a class="btn btn--ghost" href="#contact">Tell me about your store</a>
+            <a class="btn btn--ghost" href="#contact">Tell me about your project</a>
           </div>
         </div>
         <div class="browser reveal" id="heroBrowser">
@@ -183,7 +288,7 @@
           <h2 class="founder__title" id="founder-title">Who you're working with</h2>
           <p class="founder__bio">I'm Olawale Oriyomi, founder of The Strategic Architect. I've built and rebuilt 50+ Shopify and ecommerce sites for fashion, home and lifestyle brands, and I work on every project myself alongside a small senior team. You deal with me, not an account manager.</p>
           <p class="founder__byline">Olawale Oriyomi, Founder</p>
-          <a class="btn btn--gold" href="#contact">Tell me about your store</a>
+          <a class="btn btn--gold" href="#contact">Tell me about your project</a>
         </div>
       </div>
       <div class="wrap founder__team reveal">
@@ -776,7 +881,7 @@
           </details>
           <details class="faq__item">
             <summary>What do your prices include?</summary>
-            <p>Our prices are starting points: custom website builds from £2,500, Shopify design and development from £1,800, SEO audits from £450, and marketing retainers from £600/month. After a short discovery conversation we send a fixed quote, so there are no surprises.</p>
+            <p>Our prices are starting points: custom website builds from <span data-price-gbp="2500">£2,500</span>, Shopify design and development from <span data-price-gbp="1800">£1,800</span>, SEO audits from <span data-price-gbp="450">£450</span>, and marketing retainers from <span data-price-gbp="600">£600/month</span>. After a short discovery conversation we send a fixed quote, so there are no surprises.</p>
           </details>
           <details class="faq__item">
             <summary>Do you work with clients outside the UK?</summary>
@@ -818,14 +923,23 @@
           </div>
         </header>
         <div class="engage reveal">
-          <h3 class="engage__title">Engagements</h3>
+          <div class="engage__head">
+            <h3 class="engage__title">Engagements</h3>
+            <label class="currency-picker" for="currencySelect">
+              <span>Currency</span>
+              <select id="currencySelect" aria-label="Display prices in currency">
+                <option value="GBP">GBP (£)</option>
+                <option value="USD">USD ($)</option>
+              </select>
+            </label>
+          </div>
           <ul class="engage__list">
-            <li><strong>Custom website builds</strong><span>from £2,500</span></li>
-            <li><strong>Shopify design &amp; development</strong><span>from £1,800</span></li>
-            <li><strong>SEO audits</strong><span>from £450</span></li>
-            <li><strong>Marketing retainers</strong><span>from £600/month</span></li>
+            <li><strong>Custom website builds</strong><span data-price-gbp="2500">from £2,500</span></li>
+            <li><strong>Shopify design &amp; development</strong><span data-price-gbp="1800">from £1,800</span></li>
+            <li><strong>SEO audits</strong><span data-price-gbp="450">from £450</span></li>
+            <li><strong>Marketing retainers</strong><span data-price-gbp="600" data-suffix="/month">from £600/month</span></li>
           </ul>
-          <p class="engage__note">Every project starts with a fixed scope and timeline.</p>
+          <p class="engage__note">Every project starts with a fixed scope and timeline. Converted prices are indicative; final quotes are confirmed in writing. <span id="currencyStatus" role="status" aria-live="polite">Loading current exchange rates…</span></p>
         </div>
         <div class="contact__grid">
           <div class="contact__intro reveal">
@@ -913,6 +1027,29 @@
   <a class="wa-float" href="https://wa.me/12895594230?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.881 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
+
+  <div class="chat-widget" id="chatWidget">
+    <section class="chat-panel" id="chatPanel" aria-label="Website chat" aria-hidden="true">
+      <header class="chat-panel__head">
+        <div>
+          <strong>The Strategic Architect</strong>
+          <span>Quick answers to common questions</span>
+        </div>
+        <button type="button" id="chatClose" aria-label="Close chat">×</button>
+      </header>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <p class="chat-message chat-message--bot">Hi! Tell me what you need, and I’ll point you in the right direction.</p>
+      </div>
+      <div class="chat-options" aria-label="Choose a question">
+        <button type="button" data-chat-answer="services">What can you build?</button>
+        <button type="button" data-chat-answer="pricing">What are your starting prices?</button>
+        <button type="button" data-chat-answer="booking">How do I book a call?</button>
+      </div>
+    </section>
+    <button type="button" class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel" aria-label="Open website chat">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+    </button>
+  </div>
 
   <script src="assets/js/main.js" defer></script>
 </body>

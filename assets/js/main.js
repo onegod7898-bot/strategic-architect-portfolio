@@ -13,6 +13,171 @@
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  const languageSelect = document.getElementById('languageSelect');
+  if (languageSelect) {
+    const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
+    if (match && match[1]) languageSelect.value = match[1];
+    languageSelect.addEventListener('change', () => {
+      const language = languageSelect.value;
+      document.cookie = 'googtrans=/en/' + language + ';path=/';
+      document.cookie = 'googtrans=/en/' + language + ';domain=.vercel.app;path=/';
+      window.location.reload();
+    });
+  }
+
+  const currencySelect = document.getElementById('currencySelect');
+  const currencyStatus = document.getElementById('currencyStatus');
+  let rates = { GBP: 1 };
+  const euroRegions = new Set(['AT','BE','CY','DE','EE','ES','FI','FR','GR','HR','IE','IT','LT','LU','LV','MT','NL','PT','SI','SK']);
+  const regionCurrencies = {
+    GB:'GBP', US:'USD', CA:'CAD', AU:'AUD', NZ:'NZD', NG:'NGN', IN:'INR', JP:'JPY',
+    CN:'CNY', HK:'HKD', SG:'SGD', KR:'KRW', ZA:'ZAR', CH:'CHF', BR:'BRL', MX:'MXN',
+    AE:'AED', SA:'SAR', QA:'QAR', KW:'KWD', BH:'BHD', OM:'OMR', PK:'PKR', BD:'BDT',
+    LK:'LKR', NP:'NPR', ID:'IDR', MY:'MYR', TH:'THB', PH:'PHP', VN:'VND', KE:'KES',
+    TZ:'TZS', UG:'UGX', GH:'GHS', EG:'EGP', MA:'MAD', IL:'ILS', TR:'TRY',
+    RU:'RUB', UA:'UAH', PL:'PLN', CZ:'CZK', HU:'HUF', RO:'RON', BG:'BGN', DK:'DKK',
+    SE:'SEK', NO:'NOK', IS:'ISK', CL:'CLP', CO:'COP', AR:'ARS', PE:'PEN', UY:'UYU',
+    FJ:'FJD', PG:'PGK', JM:'JMD', TT:'TTD', DO:'DOP', CR:'CRC', PA:'PAB',
+    AF:'AFN', AL:'ALL', DZ:'DZD', AO:'AOA', AG:'XCD', AM:'AMD', AZ:'AZN', BS:'BSD',
+    BB:'BBD', BY:'BYN', BZ:'BZD', BJ:'XOF', BT:'BTN', BO:'BOB', BA:'BAM', BW:'BWP',
+    BF:'XOF', BI:'BIF', KH:'KHR', CM:'XAF', CV:'CVE', CF:'XAF', TD:'XAF', KM:'KMF',
+    CG:'XAF', CD:'CDF', CI:'XOF', DJ:'DJF', DM:'XCD', GQ:'XAF', ER:'ERN', ET:'ETB',
+    SZ:'SZL', GA:'XAF', GM:'GMD', GN:'GNF', GW:'XOF', GY:'GYD', HT:'HTG', HN:'HNL',
+    IR:'IRR', IQ:'IQD', JO:'JOD', KZ:'KZT', KI:'AUD', KP:'KPW', KG:'KGS', LA:'LAK',
+    LB:'LBP', LS:'LSL', LR:'LRD', LY:'LYD', MO:'MOP', MG:'MGA', MW:'MWK', MV:'MVR',
+    ML:'XOF', MR:'MRU', MU:'MUR', MD:'MDL', MN:'MNT', MZ:'MZN', MM:'MMK', NA:'NAD',
+    NI:'NIO', NE:'XOF', PW:'USD', PY:'PYG', RW:'RWF', KN:'XCD', LC:'XCD', VC:'XCD',
+    WS:'WST', ST:'STN', SN:'XOF', SC:'SCR', SL:'SLE', SB:'SBD', SO:'SOS', SS:'SSP',
+    SD:'SDG', SR:'SRD', SY:'SYP', TW:'TWD', TJ:'TJS', TL:'USD', TG:'XOF', TO:'TOP',
+    TN:'TND', TM:'TMT', TV:'AUD', VU:'VUV', VE:'VES', YE:'YER', ZM:'ZMW', ZW:'ZWG'
+  };
+  const savedCurrency = localStorage.getItem('portfolio-currency');
+
+  function getVisitorCurrency() {
+    const regionMatch = (navigator.language || 'en-GB').match(/-(?:[A-Za-z]{4}-)?([A-Z]{2}|[0-9]{3})$/);
+    const region = regionMatch ? regionMatch[1] : '';
+    if (regionCurrencies[region]) return regionCurrencies[region];
+    if (euroRegions.has(region)) return 'EUR';
+    return 'USD';
+  }
+
+  function populateCurrencies(currencyList, preferred) {
+    if (!currencySelect) return;
+    currencySelect.replaceChildren();
+    currencyList.forEach((code) => {
+      const option = document.createElement('option');
+      option.value = code;
+      const symbol = new Intl.NumberFormat('en', { style: 'currency', currency: code })
+        .formatToParts(0)
+        .find((part) => part.type === 'currency').value;
+      option.textContent = code + ' (' + symbol + ')';
+      currencySelect.appendChild(option);
+    });
+    currencySelect.value = currencyList.includes(preferred) ? preferred : 'GBP';
+    updatePrices(currencySelect.value);
+  }
+
+  function formatPrice(gbp, currency) {
+    const locale = currency === 'GBP' ? 'en-GB' : navigator.language || 'en-US';
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 0
+    }).format(gbp * rates[currency]);
+  }
+
+  function updatePrices(currency) {
+    document.querySelectorAll('[data-price-gbp]').forEach((element) => {
+      const gbp = Number(element.dataset.priceGbp);
+      if (!Number.isFinite(gbp)) return;
+      const prefix = element.textContent.trim().startsWith('from ') ? 'from ' : '';
+      const suffix = element.dataset.suffix || '';
+      element.textContent = prefix + formatPrice(gbp, currency) + suffix;
+    });
+  }
+
+  if (currencySelect) {
+    currencySelect.disabled = true;
+    currencySelect.addEventListener('change', () => {
+      localStorage.setItem('portfolio-currency', currencySelect.value);
+      updatePrices(currencySelect.value);
+    });
+
+    fetch('https://open.er-api.com/v6/latest/GBP')
+      .then((response) => {
+        if (!response.ok) throw new Error('Exchange-rate service returned ' + response.status);
+        return response.json();
+      })
+      .then((data) => {
+        if (data.result !== 'success' || !data.rates || !Number.isFinite(data.rates.USD)) {
+          throw new Error('Exchange-rate response was invalid');
+        }
+        rates = data.rates;
+        const currencies = Object.keys(rates).filter((code) => /^[A-Z]{3}$/.test(code)).sort();
+        const preferred = savedCurrency && rates[savedCurrency] ? savedCurrency : getVisitorCurrency();
+        populateCurrencies(currencies, preferred);
+        currencySelect.disabled = false;
+        if (currencyStatus) currencyStatus.textContent = 'Indicative GBP-based rates, updated daily.';
+      })
+      .catch((error) => {
+        currencySelect.value = 'GBP';
+        updatePrices('GBP');
+        currencySelect.disabled = false;
+        if (currencyStatus) currencyStatus.textContent = 'Live exchange rates are unavailable; prices are shown in GBP.';
+        console.error('Unable to load currency conversion rates:', error);
+      });
+  }
+
+  const chatToggle = document.getElementById('chatToggle');
+  const chatPanel = document.getElementById('chatPanel');
+  const chatClose = document.getElementById('chatClose');
+  const chatMessages = document.getElementById('chatMessages');
+
+  function setChatOpen(open) {
+    if (!chatPanel || !chatToggle) return;
+    chatPanel.classList.toggle('is-open', open);
+    chatPanel.setAttribute('aria-hidden', String(!open));
+    chatToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  if (chatToggle) chatToggle.addEventListener('click', () => setChatOpen(!(chatPanel && chatPanel.classList.contains('is-open'))));
+  if (chatClose) chatClose.addEventListener('click', () => setChatOpen(false));
+
+  document.querySelectorAll('[data-chat-answer]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!chatMessages) return;
+      const question = button.textContent.trim();
+      const userMessage = document.createElement('p');
+      userMessage.className = 'chat-message chat-message--user';
+      userMessage.textContent = question;
+      chatMessages.appendChild(userMessage);
+
+      const botMessage = document.createElement('p');
+      botMessage.className = 'chat-message chat-message--bot';
+      const answer = button.dataset.chatAnswer;
+      if (answer === 'services') {
+        botMessage.textContent = 'We build custom business websites and projects on Shopify, WordPress, Wix, Squarespace, GoDaddy and Etsy. You can review the options in the Services section.';
+      } else if (answer === 'pricing') {
+        const currency = currencySelect ? currencySelect.value : 'GBP';
+        botMessage.textContent = 'Starting points are ' + formatPrice(2500, currency) + ' for custom websites, ' + formatPrice(1800, currency) + ' for Shopify, ' + formatPrice(450, currency) + ' for audits, and ' + formatPrice(600, currency) + '/month for marketing support. We confirm a fixed quote after discovery.';
+      } else {
+        botMessage.append('Book a call with me, or ');
+        const bookingLink = document.createElement('a');
+        bookingLink.href = 'https://cal.boardy.ai/olawale-oriyomi-52ba90289';
+        bookingLink.target = '_blank';
+        bookingLink.rel = 'noopener noreferrer';
+        bookingLink.textContent = 'choose a 20-minute time';
+        botMessage.append(bookingLink, '. For project details, ');
+        const emailLink = document.createElement('a');
+        emailLink.href = 'mailto:architectthestrategic@gmail.com';
+        emailLink.textContent = 'email us';
+        botMessage.append(emailLink, '.');
+      }
+      chatMessages.appendChild(botMessage);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+  });
+
   function setActiveNav() {
     const scrollY = window.scrollY + 140;
     let current = 'home';
