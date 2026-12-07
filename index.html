@@ -28,6 +28,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "ar,bn,fr,de,ha,hi,id,it,ja,ko,pt,ru,es,sw,tr,ur,vi,zh-CN",
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, "google_translate_element");
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Strategic Architect","url":"https://thestrategicarchitect.vercel.app/","logo":"https://thestrategicarchitect.vercel.app/images/logo.png","image":"https://thestrategicarchitect.vercel.app/images/og-image.png","description":"Custom business websites and e-commerce stores across Shopify, WordPress, Wix, Squarespace, GoDaddy and Etsy, with strategy, design, development and marketing support.","email":"architectthestrategic@gmail.com","telephone":"+12895594230","areaServed":"Worldwide"}
   </script>
@@ -91,6 +102,10 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="translate-widget" aria-label="Choose website language">
+    <span class="translate-widget__label">Language</span>
+    <div id="google_translate_element"></div>
+  </div>
 
   <header class="hdr" id="siteHeader">
     <div class="wrap hdr__inner">
@@ -171,7 +186,26 @@
           <a class="btn btn--gold" href="#contact">Tell me about your store</a>
         </div>
       </div>
-      <p class="wrap founder__bench reveal">Olawale Oriyomi, founder and lead. Natasha, co-founder, design. A small senior bench for development and SEO.</p>
+      <div class="wrap founder__team reveal">
+        <h3 class="founder__team-title">The team</h3>
+        <div class="founder__team-grid">
+          <article class="founder__team-card">
+            <img src="images/natasha.jpg" alt="Natasha, co-founder of The Strategic Architect" width="320" height="320" loading="lazy" decoding="async">
+            <h4>Natasha</h4>
+            <p>Co-founder · Design</p>
+          </article>
+          <article class="founder__team-card">
+            <img src="images/team-member-1.jpg" alt="Comfort Oyedele, team member at The Strategic Architect" width="320" height="320" loading="lazy" decoding="async">
+            <h4>Comfort Oyedele</h4>
+            <p>Team member</p>
+          </article>
+          <article class="founder__team-card">
+            <img src="images/team-member-2.jpg" alt="Tobeszn, community and culture ambassador at The Strategic Architect" width="320" height="320" loading="lazy" decoding="async">
+            <h4>Tobeszn</h4>
+            <p>Community &amp; Culture</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
