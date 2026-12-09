@@ -180,8 +180,7 @@
       servicesLink.textContent = 'explore services';
       botMessage.append(servicesLink, '.');
     } else if (intent === 'pricing') {
-      const currency = currencySelect ? currencySelect.value : 'GBP';
-      botMessage.textContent = 'Starting prices: custom websites ' + formatPrice(2500, currency) + ', Shopify builds ' + formatPrice(1800, currency) + ', SEO audits ' + formatPrice(450, currency) + ', and marketing support ' + formatPrice(600, currency) + '/month. Final pricing depends on scope.';
+      botMessage.textContent = 'Current starting prices: custom website and Shopify builds are from ₦200,000, and SEO audits are from ₦50,000. Marketing work is discussed individually after a discovery conversation.';
     } else if (intent === 'timeline') {
       botMessage.textContent = 'Timelines depend on the project scope, integrations and how soon content is ready. We agree a clear scope and launch timeline before work starts.';
     } else if (intent === 'growth') {
