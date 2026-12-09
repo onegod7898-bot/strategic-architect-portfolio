@@ -13,6 +13,21 @@
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  function trackConversion(eventName) {
+    if (typeof window.oaiq !== 'function') return;
+    window.oaiq("measure", "custom", { type: "custom" }, { custom_event_name: eventName });
+  }
+
+  document.querySelectorAll('a[href*="cal.boardy.ai"]').forEach((link) => {
+    link.addEventListener('click', () => trackConversion('call_booking_clicked'));
+  });
+  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+    link.addEventListener('click', () => trackConversion('whatsapp_clicked'));
+  });
+  document.querySelectorAll('a[href*="t.me"]').forEach((link) => {
+    link.addEventListener('click', () => trackConversion('telegram_clicked'));
+  });
+
   const languageSelect = document.getElementById('languageSelect');
   if (languageSelect) {
     const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
@@ -427,6 +442,7 @@
         reviewForm.reset();
         reviewStatus.textContent = 'Thank you! Your review has been sent privately for review before publication.';
         reviewStatus.className = 'form-status is-success';
+        trackConversion('review_submitted');
       } catch (error) {
         console.error('Unable to submit customer review:', error);
         reviewStatus.textContent = 'We could not send your review just now. Please try again or email architectthestrategic@gmail.com.';
@@ -475,6 +491,7 @@
           form.reset();
           formStatus.textContent = 'Enquiry sent. We\'ll be in touch within 24 hours.';
           formStatus.className = 'form-status is-success';
+          trackConversion('enquiry_submitted');
         } else {
           throw new Error('failed');
         }
