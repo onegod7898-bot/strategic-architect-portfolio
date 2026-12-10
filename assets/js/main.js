@@ -210,19 +210,27 @@
       servicesLink.textContent = 'explore services';
       botMessage.append(servicesLink, '.');
     } else if (intent === 'pricing') {
-      botMessage.textContent = 'Current starting prices: custom website and Shopify builds are from ₦200,000, and SEO audits are from ₦50,000. Marketing work is discussed individually after a discovery conversation.';
+      botMessage.textContent = 'Current starting prices: custom website and Shopify builds are from ₦200,000, and SEO audits are from ₦50,000. Prices are shown in NGN for now; international clients can request a quote in their preferred currency. Marketing work is discussed individually after a discovery conversation.';
     } else if (intent === 'timeline') {
       botMessage.textContent = 'Timelines depend on the project scope, integrations and how soon content is ready. We agree a clear scope and launch timeline before work starts.';
     } else if (intent === 'growth') {
       botMessage.textContent = 'We can help with SEO audits, e-commerce marketing, branding, social media and automation. Tell us what you want to improve and we’ll recommend a focused next step.';
     } else if (intent === 'booking') {
-      botMessage.append('Book a call with me, or ');
+      botMessage.append('Book directly or message me first: ');
       const bookingLink = document.createElement('a');
-      bookingLink.href = 'https://cal.boardy.ai/olawale-oriyomi-52ba90289';
+      bookingLink.href = 'https://cal.boardy.ai/6b8ae4cd165d';
       bookingLink.target = '_blank';
       bookingLink.rel = 'noopener noreferrer';
-      bookingLink.textContent = 'choose a 20-minute time';
-      botMessage.append(bookingLink, '. You can also ');
+      bookingLink.textContent = 'book a 15-minute Intro or 30-minute Audit';
+      bookingLink.addEventListener('click', () => trackConversion('call_booking_clicked'));
+      botMessage.append(bookingLink, ', or ');
+      const messageLink = document.createElement('a');
+      messageLink.href = 'https://cal.boardy.ai/olawale-oriyomi-52ba90289';
+      messageLink.target = '_blank';
+      messageLink.rel = 'noopener noreferrer';
+      messageLink.textContent = 'message me before booking';
+      messageLink.addEventListener('click', () => trackConversion('call_booking_clicked'));
+      botMessage.append(messageLink, '. You can also ');
       const emailLink = document.createElement('a');
       emailLink.href = 'mailto:architectthestrategic@gmail.com';
       emailLink.textContent = 'email us';
