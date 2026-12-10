@@ -13,9 +13,11 @@
 
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  function trackConversion(eventName) {
+  function trackConversion(eventName, eventId) {
     if (typeof window.oaiq !== 'function') return;
-    window.oaiq("measure", "custom", { type: "custom" }, { custom_event_name: eventName });
+    const options = { custom_event_name: eventName };
+    if (eventId) options.event_id = eventId;
+    window.oaiq("measure", "custom", { type: "custom" }, options);
   }
 
   document.querySelectorAll('a[href*="cal.boardy.ai"]').forEach((link) => {
@@ -473,6 +475,7 @@
       }
 
       const btnLabel = formSubmitBtn ? formSubmitBtn.textContent : '';
+      const eventId = window.crypto.randomUUID();
       if (formSubmitBtn) {
         formSubmitBtn.disabled = true;
         formSubmitBtn.textContent = 'Sending…';
@@ -481,21 +484,37 @@
       formStatus.className = 'form-status';
 
       try {
-        const endpoint = form.action.includes('formsubmit.co/') ? form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/') : form.action;
-        const res = await fetch(endpoint, {
+        const res = await fetch(form.action, {
           method: 'POST',
-          body: data,
-          headers: { Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: String(data.get('access_key') || ''),
+            subject: String(data.get('subject') || ''),
+            from_name: String(data.get('from_name') || ''),
+            name,
+            email,
+            service: String(data.get('service') || ''),
+            message,
+            botcheck: String(data.get('botcheck') || ''),
+            event_id: eventId
+          }),
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json'
+          },
         });
-        if (res.ok) {
-          form.reset();
-          formStatus.textContent = 'Enquiry sent. We\'ll be in touch within 24 hours.';
-          formStatus.className = 'form-status is-success';
-          trackConversion('enquiry_submitted');
-        } else {
-          throw new Error('failed');
+        const result = await res.json();
+        if (!res.ok || result.success !== true) {
+          throw new Error(result.message || 'The enquiry was not accepted');
         }
-      } catch {
+        if (result.conversionTracked !== true) {
+          console.warn('The enquiry was sent, but its server-side conversion event was not recorded.');
+        }
+        form.reset();
+        formStatus.textContent = 'Enquiry sent. We\'ll be in touch within 24 hours.';
+        formStatus.className = 'form-status is-success';
+        trackConversion('enquiry_submitted', eventId);
+      } catch (error) {
+        console.error('Unable to submit the enquiry:', error);
         // Fallback when the form service is unreachable: open the visitor's email app with the enquiry pre-filled.
         const lines = [];
         data.forEach((value, key) => {
