@@ -20,6 +20,19 @@
     window.oaiq("measure", "custom", { type: "custom" }, options);
   }
 
+  async function sendServerConversion(eventId) {
+    try {
+      const response = await fetch('/api/conversion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event_id: eventId })
+      });
+      if (!response.ok) throw new Error(`CAPI returned HTTP ${response.status}`);
+    } catch (error) {
+      console.error('Enquiry was sent, but server-side conversion tracking failed:', error);
+    }
+  }
+
   document.querySelectorAll('a[href*="cal.boardy.ai"]').forEach((link) => {
     link.addEventListener('click', () => trackConversion('call_booking_clicked'));
   });
@@ -475,7 +488,9 @@
       }
 
       const btnLabel = formSubmitBtn ? formSubmitBtn.textContent : '';
-      const eventId = window.crypto.randomUUID();
+      const eventId = window.crypto && typeof window.crypto.randomUUID === 'function'
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       if (formSubmitBtn) {
         formSubmitBtn.disabled = true;
         formSubmitBtn.textContent = 'Sending…';
@@ -484,47 +499,38 @@
       formStatus.className = 'form-status';
 
       try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: JSON.stringify({
-            access_key: String(data.get('access_key') || ''),
-            subject: String(data.get('subject') || ''),
-            from_name: String(data.get('from_name') || ''),
-            name,
-            email,
-            service: String(data.get('service') || ''),
-            message,
-            botcheck: String(data.get('botcheck') || ''),
-            event_id: eventId
-          }),
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json'
-          },
-        });
-        const result = await res.json();
-        if (!res.ok || result.success !== true) {
-          throw new Error(result.message || 'The enquiry was not accepted');
+        try {
+          const endpoint = form.action.includes('formsubmit.co/') ? form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/') : form.action;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: data,
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error(`Enquiry service returned HTTP ${res.status}`);
+        } catch (error) {
+          console.error('Unable to submit the enquiry:', error);
+          // Fallback when the form service is unreachable: open the visitor's email app with the enquiry pre-filled.
+          const lines = [];
+          data.forEach((value, key) => {
+            if (!key.startsWith('_') && !['access_key', 'subject', 'from_name', 'botcheck'].includes(key) && String(value).trim()) lines.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`);
+          });
+          const to = form.dataset.fallbackEmail || form.action.split('/').pop();
+          const subject = form.querySelector('[name="subject"]')?.value || 'New enquiry';
+          formStatus.textContent = 'Our form service is busy, so we\'ve opened your email app with your enquiry filled in — just press send. You can also WhatsApp us.';
+          formStatus.className = 'form-status is-error';
+          window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+          return;
         }
-        if (result.conversionTracked !== true) {
-          console.warn('The enquiry was sent, but its server-side conversion event was not recorded.');
-        }
+
         form.reset();
         formStatus.textContent = 'Enquiry sent. We\'ll be in touch within 24 hours.';
         formStatus.className = 'form-status is-success';
-        trackConversion('enquiry_submitted', eventId);
-      } catch (error) {
-        console.error('Unable to submit the enquiry:', error);
-        // Fallback when the form service is unreachable: open the visitor's email app with the enquiry pre-filled.
-        const lines = [];
-        data.forEach((value, key) => {
-          if (!key.startsWith('_') && !['access_key', 'subject', 'from_name', 'botcheck'].includes(key) && String(value).trim()) lines.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`);
-        });
-        const to = form.dataset.fallbackEmail || form.action.split('/').pop();
-        const subject = form.querySelector('[name="subject"]')?.value || 'New enquiry';
-        formStatus.textContent = 'Our form service is busy, so we\'ve opened your email app with your enquiry filled in — just press send. You can also WhatsApp us.';
-        formStatus.className = 'form-status is-error';
-        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+        try {
+          trackConversion('enquiry_submitted', eventId);
+        } catch (error) {
+          console.error('Enquiry was sent, but browser conversion tracking failed:', error);
+        }
+        sendServerConversion(eventId);
       } finally {
         if (formSubmitBtn) {
           formSubmitBtn.disabled = false;

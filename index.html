@@ -1030,8 +1030,8 @@
               </div>
             </div>
           </div>
-          <!-- The Vercel endpoint delivers enquiries through Web3Forms and sends the matching CAPI event. -->
-          <form class="contact-form reveal" id="contactForm" data-fallback-email="architectthestrategic@gmail.com" action="/api/enquiry" method="POST">
+          <!-- Enquiries are delivered directly by Web3Forms; server-side conversion tracking is separate. -->
+          <form class="contact-form reveal" id="contactForm" data-fallback-email="architectthestrategic@gmail.com" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="40e0d725-d40f-46a4-b90c-0745b564bf63">
             <input type="hidden" name="subject" value="New enquiry — The Strategic Architect">
             <input type="hidden" name="from_name" value="Strategic Architect website">

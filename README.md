@@ -2,8 +2,8 @@
 
 ## Enquiry conversion tracking
 
-The enquiry form posts to the Vercel function at `/api/enquiry`. The function forwards accepted enquiries to Web3Forms, then sends an `enquiry_submitted` event to the OpenAI Conversions API. The browser Pixel sends the same event with the same event ID so OpenAI can deduplicate the browser and server reports.
+The enquiry form submits directly to Web3Forms. After Web3Forms accepts it, the browser Pixel records `enquiry_submitted` and separately calls `/api/conversion` to send the matching server-side event to the OpenAI Conversions API. Both use the same event ID so OpenAI can deduplicate them.
 
 Before deploying, add `OPENAI_CAPI_API_KEY` to the Vercel project’s Environment Variables for the environments you deploy, then redeploy. Keep this key server-side; never add it to HTML, browser JavaScript, or chat. The existing Web3Forms access key remains part of the public form configuration.
 
-The function only sends CAPI after Web3Forms accepts an enquiry. If CAPI is unavailable, the enquiry remains delivered and the function logs the tracking failure; the browser Pixel event is still sent.
+The CAPI request is best-effort and does not block or change enquiry delivery. If CAPI is unavailable, the enquiry remains delivered and the browser logs the tracking failure.
