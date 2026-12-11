@@ -520,10 +520,10 @@
           // Fallback when the form service is unreachable: open the visitor's email app with the enquiry pre-filled.
           const lines = [];
           data.forEach((value, key) => {
-            if (!key.startsWith('_') && !['access_key', 'subject', 'from_name', 'botcheck'].includes(key) && String(value).trim()) lines.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`);
+            if (!key.startsWith('_') && String(value).trim()) lines.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`);
           });
           const to = form.dataset.fallbackEmail || form.action.split('/').pop();
-          const subject = form.querySelector('[name="subject"]')?.value || 'New enquiry';
+          const subject = form.querySelector('[name="_subject"]')?.value || 'New enquiry';
           formStatus.textContent = 'Our form service is busy, so we\'ve opened your email app with your enquiry filled in — just press send. You can also WhatsApp us.';
           formStatus.className = 'form-status is-error';
           window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;

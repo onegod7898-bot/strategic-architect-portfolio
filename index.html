@@ -1034,12 +1034,10 @@
               </div>
             </div>
           </div>
-          <!-- Enquiries are delivered directly by Web3Forms; server-side conversion tracking is separate. -->
-          <form class="contact-form reveal" id="contactForm" data-fallback-email="architectthestrategic@gmail.com" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="40e0d725-d40f-46a4-b90c-0745b564bf63">
-            <input type="hidden" name="subject" value="New enquiry — The Strategic Architect">
-            <input type="hidden" name="from_name" value="Strategic Architect website">
-            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <!-- Enquiries are delivered directly by Formspree; server-side conversion tracking is separate. -->
+          <form class="contact-form reveal" id="contactForm" data-fallback-email="architectthestrategic@gmail.com" action="https://formspree.io/f/xeakalbz" method="POST">
+            <input type="hidden" name="_subject" value="New enquiry — The Strategic Architect">
+            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-row">
               <label for="name">Name</label>
               <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
