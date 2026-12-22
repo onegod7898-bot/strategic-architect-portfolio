@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e7aa"/><stop offset=".55" stop-color="#dcae45"/><stop offset="1" stop-color="#9d7117"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-opacity=".25"/></filter></defs>
+  <rect width="1080" height="1080" fill="url(#g)"/>
+  <circle cx="180" cy="180" r="300" fill="#fff8d7" opacity=".35"/>
+  <circle cx="950" cy="850" r="360" fill="#7d5513" opacity=".12"/>
+  <g transform="translate(700 500)" filter="url(#s)">
+    <rect x="-210" y="-350" width="420" height="620" rx="24" fill="#f6efdc"/>
+    <rect x="-188" y="-328" width="376" height="576" rx="14" fill="#d7a928" stroke="#123626" stroke-width="5"/>
+    <text y="-190" text-anchor="middle" fill="#123626" font-family="Georgia" font-size="58" font-weight="bold">KORA</text>
+    <text y="-130" text-anchor="middle" fill="#123626" font-family="Georgia" font-size="45" font-weight="bold">CRUNCH</text>
+    <text y="-50" text-anchor="middle" fill="#123626" font-family="Arial" font-size="20" letter-spacing="3">SWEET RIPE</text>
+  </g>
+  <g fill="#b67819" transform="translate(260 760)">
+    <ellipse rx="230" ry="65" transform="rotate(-18)"/>
+    <ellipse cx="160" cy="-170" rx="210" ry="58" transform="rotate(20)"/>
+    <ellipse cx="-60" cy="-300" rx="190" ry="54" transform="rotate(-5)"/>
+  </g>
+  <text x="82" y="150" fill="#123626" font-family="Georgia" font-size="68" font-weight="bold">Naturally Sweet.</text>
+  <text x="82" y="224" fill="#123626" font-family="Georgia" font-size="68" font-weight="bold">Irresistibly Crispy.</text>
+  <text x="86" y="290" fill="#594211" font-family="Arial" font-size="27">A naturally inspired snack for every moment.</text>
+  <rect x="82" y="930" width="270" height="58" rx="29" fill="#123626"/>
+  <text x="217" y="970" text-anchor="middle" fill="#f6efdc" font-family="Arial" font-size="24" font-weight="bold" letter-spacing="3">SHOP NOW</text>
+</svg>

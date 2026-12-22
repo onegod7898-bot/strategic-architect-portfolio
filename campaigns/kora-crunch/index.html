@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KORA CRUNCH — Short-Form Video Advertising Project</title>
+  <style>
+    :root { --green:#123626; --red:#9f2f24; --gold:#d7a928; --cream:#f6efdc; --ink:#182019; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#171a17; color:var(--ink); font-family:Arial,Helvetica,sans-serif; }
+    .topbar { position:fixed; z-index:20; left:24px; right:24px; top:18px; display:flex; justify-content:space-between; pointer-events:none; }
+    .topbar button { pointer-events:auto; border:1px solid rgba(255,255,255,.2); background:rgba(18,54,38,.94); color:white; border-radius:999px; padding:11px 16px; cursor:pointer; font-weight:700; }
+    .deck { width:min(1280px, calc(100% - 32px)); margin:24px auto 80px; display:grid; gap:24px; }
+    .slide { min-height:min(720px, calc(100vh - 48px)); background:var(--cream); border-radius:6px; padding:64px; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; }
+    .slide--dark { background:var(--green); color:white; }
+    .slide--red { background:var(--red); color:white; }
+    .slide--gold { background:var(--gold); color:var(--ink); }
+    .kicker { text-transform:uppercase; letter-spacing:.18em; font-size:12px; font-weight:800; color:var(--gold); }
+    .slide--dark .kicker { color:#dfc45f; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(52px,8vw,100px); line-height:.92; margin-bottom:24px; }
+    h2 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(42px,6vw,72px); line-height:.95; margin-bottom:28px; }
+    h3 { font-size:20px; }
+    p,li { font-size:18px; line-height:1.55; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+    .grid--3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { border:1px solid rgba(24,32,25,.18); background:rgba(255,255,255,.64); padding:24px; border-radius:4px; }
+    .slide--dark .card { border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.07); }
+    .brandmark { font-family:Georgia,serif; font-size:30px; font-weight:bold; letter-spacing:.08em; }
+    .ad-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .ad-grid img { width:100%; display:block; border-radius:4px; box-shadow:0 18px 50px rgba(0,0,0,.18); }
+    .storyboard { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
+    .scene { min-height:180px; border:1px solid rgba(24,32,25,.16); background:white; padding:14px; }
+    .scene strong { display:block; margin-bottom:12px; color:var(--green); }
+    table { width:100%; border-collapse:collapse; background:white; color:var(--ink); }
+    th,td { border:1px solid #c9c2af; padding:12px; text-align:left; vertical-align:top; }
+    th { background:var(--green); color:white; }
+    .cover { min-height:min(720px,calc(100vh - 48px)); background:var(--green) url("images/kora-crunch-cover.svg") center/cover no-repeat; color:white; justify-content:flex-end; }
+    .cover h1 { text-shadow:0 3px 20px rgba(0,0,0,.35); }
+    .foot { position:absolute; left:64px; right:64px; bottom:28px; display:flex; justify-content:space-between; font-size:11px; letter-spacing:.12em; text-transform:uppercase; opacity:.72; }
+    @media (max-width:800px) { .slide{min-height:calc(100vh - 32px);padding:40px 24px}.topbar{left:12px;right:12px}.deck{width:calc(100% - 16px)}.grid,.grid--3,.ad-grid{grid-template-columns:1fr}.storyboard{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{left:24px;right:24px}.cover{background-position:center}}
+    @media print { body{background:white}.topbar{display:none}.deck{width:100%;margin:0;gap:0}.slide{height:7.5in;min-height:7.5in;border-radius:0;page-break-after:always}.slide:last-child{page-break-after:auto}}
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Presentation controls">
+    <button type="button" id="voiceBtn" aria-pressed="false">Listen — English</button>
+    <button type="button" onclick="window.print()">Download / Print PDF</button>
+  </nav>
+  <main class="deck">
+    <section class="slide cover">
+      <div class="kicker">Self-initiated advertising concept</div>
+      <h1>KORA<br>CRUNCH</h1>
+      <p>Premium Plantain Chips · Short-Form Video Advertising Project</p>
+      <div class="foot"><span>The Strategic Architect</span><span>2026</span></div>
+    </section>
+    <section class="slide">
+      <div class="kicker">01 · Brand overview</div>
+      <h2>Made for the modern crunch.</h2>
+      <div class="grid">
+        <div class="card"><h3>Positioning</h3><p>A premium African-inspired snack that brings real plantain flavour, satisfying texture and modern packaging to everyday snacking.</p></div>
+        <div class="card"><h3>Flavours</h3><p>Original Sea Salt · Spicy Pepper · Sweet Ripe Plantain</p></div>
+      </div>
+      <div class="foot"><span>KORA CRUNCH</span><span>Brand overview</span></div>
+    </section>
+    <section class="slide slide--dark">
+      <div class="kicker">02 · Visual identity</div>
+      <h2>Natural energy, premium restraint.</h2>
+      <div class="grid--3 grid">
+        <div class="card"><h3>Forest green</h3><p>Original Sea Salt</p></div>
+        <div class="card"><h3>Deep red</h3><p>Spicy Pepper</p></div>
+        <div class="card"><h3>Warm gold</h3><p>Sweet Ripe Plantain</p></div>
+      </div>
+      <div class="foot"><span>KORA CRUNCH</span><span>Visual identity</span></div>
+    </section>
+    <section class="slide">
+      <div class="kicker">03 · Video ad frame design</div>
+      <h2>Scroll-stopping opening frames.</h2>
+      <div class="ad-grid">
+        <img src="images/ad-original.svg" alt="Original Sea Salt static advertisement">
+        <img src="images/ad-spicy.svg" alt="Spicy Pepper static advertisement">
+        <img src="images/ad-sweet.svg" alt="Sweet Ripe Plantain static advertisement">
+      </div>
+      <div class="foot"><span>KORA CRUNCH</span><span>Static creatives</span></div>
+    </section>
+    <section class="slide slide--red">
+      <div class="kicker">04 · Product quality</div>
+      <h2>“The Crunch of Real Plantain.”</h2>
+      <p>Close-up texture, restrained copy and a simple product message create an immediate quality-led hook.</p>
+      <div class="foot"><span>KORA CRUNCH</span><span>Concept 01</span></div>
+    </section>
+    <section class="slide slide--gold">
+      <div class="kicker">05 · Flavour appeal</div>
+      <h2>“Bold Crunch. Spicy Kick.”</h2>
+      <p>Visual heat, dramatic red accents and a direct flavour benefit turn the pepper variant into a memorable contrast.</p>
+      <div class="foot"><span>KORA CRUNCH</span><span>Concept 02</span></div>
+    </section>
+    <section class="slide">
+      <div class="kicker">06 · Video concept 01</div>
+      <h2>From plantain to perfect crunch.</h2>
+      <div class="storyboard">
+        <div class="scene"><strong>0–3 sec</strong>Fresh plantain sliced.</div>
+        <div class="scene"><strong>3–8 sec</strong>Golden slices fry and crisp.</div>
+        <div class="scene"><strong>8–12 sec</strong>Extreme close-up crunch.</div>
+        <div class="scene"><strong>12–16 sec</strong>KORA CRUNCH pouch reveal.</div>
+        <div class="scene"><strong>16–20 sec</strong>End card: Shop Now.</div>
+      </div>
+      <div class="foot"><span>KORA CRUNCH</span><span>Video storyboard</span></div>
+    </section>
+    <section class="slide slide--dark">
+      <div class="kicker">07 · Video concept 02</div>
+      <h2>The snack that hits different.</h2>
+      <div class="storyboard">
+        <div class="scene"><strong>0–3 sec</strong>Young adult reaches for a snack.</div>
+        <div class="scene"><strong>3–7 sec</strong>Pack opens with impact.</div>
+        <div class="scene"><strong>7–12 sec</strong>Satisfying first bite and crunch.</div>
+        <div class="scene"><strong>12–16 sec</strong>Flavour variety appears.</div>
+        <div class="scene"><strong>16–20 sec</strong>Your new favourite crunch.</div>
+      </div>
+      <div class="foot"><span>KORA CRUNCH</span><span>Video storyboard</span></div>
+    </section>
+    <section class="slide">
+      <div class="kicker">08 · Creative testing</div>
+      <h2>Test the angle, not random variations.</h2>
+      <table>
+        <thead><tr><th>Concept</th><th>Opening hook</th><th>Hypothesis</th><th>Metric</th></tr></thead>
+        <tbody>
+          <tr><td>Quality and crunch</td><td>Extreme close-up</td><td>Texture proof increases trust</td><td>CTR / add-to-cart</td></tr>
+          <tr><td>Flavour appeal</td><td>Bold pepper visuals</td><td>Taste cues increase interest</td><td>ATC / conversion</td></tr>
+          <tr><td>Everyday snacking</td><td>Relatable routine</td><td>Relevance expands demand</td><td>CPA / MER</td></tr>
+        </tbody>
+      </table>
+      <div class="foot"><span>KORA CRUNCH</span><span>Testing strategy</span></div>
+    </section>
+    <section class="slide slide--gold">
+      <div class="kicker">09 · Audience strategy</div>
+      <h2>Different needs, one premium snack.</h2>
+      <div class="grid--3 grid">
+        <div class="card"><h3>Young professionals</h3><p>Convenient, elevated everyday snack.</p></div>
+        <div class="card"><h3>Snack enthusiasts</h3><p>Bold flavour and satisfying texture.</p></div>
+        <div class="card"><h3>African-inspired food fans</h3><p>Cultural relevance and modern premium.</p></div>
+      </div>
+      <div class="foot"><span>KORA CRUNCH</span><span>Audience</span></div>
+    </section>
+    <section class="slide">
+      <div class="kicker">10 · Measurement</div>
+      <h2>Use guardrails before declaring a winner.</h2>
+      <div class="grid">
+        <div class="card"><h3>Upper-funnel</h3><p>CTR, thumb-stop rate and video retention.</p></div>
+        <div class="card"><h3>Conversion</h3><p>Add-to-cart rate, conversion rate, CPA and MER.</p></div>
+      </div>
+      <p>Proposed guidelines: compare at equal spend, require enough conversion volume, and preserve 7–14 day learning windows. These are planning rules, not campaign results.</p>
+      <div class="foot"><span>KORA CRUNCH</span><span>Measurement</span></div>
+    </section>
+    <section class="slide slide--dark">
+      <div class="kicker">11 · Project summary</div>
+      <h2>Creative built around a clear idea.</h2>
+      <p>This self-initiated concept demonstrates brand positioning, art direction, DTC ad thinking, short-form storytelling and structured creative testing.</p>
+      <p><strong>The Strategic Architect</strong></p>
+      <div class="foot"><span>Fictional brand concept</span><span>No actual sales or results claimed</span></div>
+    </section>
+  </main>
+  <script>
+    const btn=document.getElementById('voiceBtn');
+    let active=false;
+    function voice(){const voices=speechSynthesis.getVoices();return voices.find(v=>/^en-gb/i.test(v.lang)&&/Sonia|Susan|Zira|Hazel|Jenny|Female/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang)&&/Sonia|Susan|Zira|Hazel|Jenny|Female/i.test(v.name))||voices.find(v=>/^en-gb/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));}
+    btn.addEventListener('click',()=>{if(!('speechSynthesis' in window)){btn.textContent='Voice unavailable';return} active=!active;btn.setAttribute('aria-pressed',String(active));btn.textContent=active?'Stop narration':'Listen — English'; if(active){speakAt(document.querySelector('.slide'))}else speechSynthesis.cancel()});
+    function speakAt(el){const h=el.querySelector('h1,h2')?.textContent?.trim();const p=el.querySelector(':scope > p')?.textContent?.trim();const text=[h,p].filter(Boolean).join('. ');if(!active||!text)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-GB';u.rate=.92;u.pitch=1.05;speechSynthesis.speak(u)}
+    if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&active)speakAt(e.target)})},{threshold:.6});document.querySelectorAll('.slide').forEach(s=>io.observe(s))}
+  </script>
+</body>
+</html>

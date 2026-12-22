@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs><radialGradient id="b"><stop stop-color="#f5df8b"/><stop offset="1" stop-color="#d49d28"/></radialGradient><filter id="s"><feDropShadow dx="0" dy="24" stdDeviation="18" flood-opacity=".28"/></filter></defs>
+  <rect width="1080" height="1080" fill="#123626"/>
+  <circle cx="540" cy="520" r="390" fill="#f6efdc" opacity=".08"/>
+  <g opacity=".88" transform="translate(540 470)">
+    <ellipse cx="-170" cy="120" rx="230" ry="65" fill="url(#b)" transform="rotate(-20)"/>
+    <ellipse cx="80" cy="-120" rx="230" ry="68" fill="url(#b)" transform="rotate(18)"/>
+    <ellipse cx="170" cy="120" rx="230" ry="65" fill="url(#b)" transform="rotate(-12)"/>
+  </g>
+  <g transform="translate(80 78)" filter="url(#s)">
+    <rect width="920" height="924" rx="30" fill="#123626" stroke="#d7a928" stroke-width="5"/>
+    <text x="460" y="135" text-anchor="middle" fill="#f6efdc" font-family="Georgia" font-size="74" font-weight="bold">KORA CRUNCH</text>
+    <text x="460" y="205" text-anchor="middle" fill="#d7a928" font-family="Arial" font-size="23" letter-spacing="6">PREMIUM PLANTAIN CHIPS</text>
+  </g>
+  <text x="540" y="790" text-anchor="middle" fill="#f6efdc" font-family="Georgia" font-size="64" font-weight="bold">The Crunch of Real Plantain.</text>
+  <text x="540" y="845" text-anchor="middle" fill="#f2dba1" font-family="Arial" font-size="28">Simple ingredients. Unforgettable crunch.</text>
+  <rect x="385" y="900" width="310" height="62" rx="31" fill="#d7a928"/>
+  <text x="540" y="942" text-anchor="middle" fill="#123626" font-family="Arial" font-size="26" font-weight="bold" letter-spacing="3">SHOP NOW</text>
+</svg>

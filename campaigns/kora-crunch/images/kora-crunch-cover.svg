@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c5035"/><stop offset="1" stop-color="#0b2417"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="20" stdDeviation="22" flood-opacity=".35"/></filter></defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <circle cx="1320" cy="180" r="330" fill="#d7a928" opacity=".12"/>
+  <g transform="translate(950 150)" filter="url(#s)">
+    <rect x="0" y="0" width="520" height="650" rx="24" fill="#f6efdc"/>
+    <rect x="25" y="25" width="470" height="600" rx="12" fill="#123626" stroke="#d7a928" stroke-width="4"/>
+    <text x="260" y="125" text-anchor="middle" fill="#f6efdc" font-family="Georgia" font-size="70" font-weight="bold">KORA</text>
+    <text x="260" y="190" text-anchor="middle" fill="#d7a928" font-family="Georgia" font-size="52" font-weight="bold">CRUNCH</text>
+    <text x="260" y="260" text-anchor="middle" fill="#f6efdc" font-family="Arial" font-size="24" letter-spacing="5">PLANTAIN CHIPS</text>
+    <g transform="translate(260 420)"><ellipse rx="150" ry="45" fill="#f3b82d" opacity=".25"/><path d="M-120 20 C-70 -100 70 -100 120 20 C70 80 -70 80-120 20Z" fill="#d99e25"/><path d="M-85 20 C-40 -55 40 -55 85 20 C40 55 -40 55-85 20Z" fill="#efc44a"/><path d="M-45 20 C-20 -24 20 -24 45 20 C20 40-20 40-45 20Z" fill="#f8df81"/></g>
+    <text x="260" y="570" text-anchor="middle" fill="#f6efdc" font-family="Arial" font-size="24" letter-spacing="3">ORIGINAL SEA SALT</text>
+  </g>
+  <text x="90" y="210" fill="#d7a928" font-family="Arial" font-size="18" font-weight="bold" letter-spacing="7">THE STRATEGIC ARCHITECT</text>
+  <text x="90" y="390" fill="#f6efdc" font-family="Georgia" font-size="105" font-weight="bold">KORA</text>
+  <text x="90" y="500" fill="#d7a928" font-family="Georgia" font-size="105" font-weight="bold">CRUNCH</text>
+  <text x="96" y="580" fill="#f6efdc" font-family="Arial" font-size="30" letter-spacing="8">PREMIUM PLANTAIN CHIPS</text>
+</svg>

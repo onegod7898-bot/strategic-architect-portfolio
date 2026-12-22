@@ -912,6 +912,102 @@ body.is-lightbox-open { overflow: hidden; }
 }
 .case__link:hover { gap: 14px; }
 
+/* KORA CRUNCH campaign */
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.campaign-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.campaign-download:hover { border-bottom-color: var(--gold); }
+.campaign-disclosure {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+.campaign-visual > a {
+  display: block;
+  border: 1px solid var(--border);
+  background: #13291d;
+  overflow: hidden;
+}
+.campaign-visual > a img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.campaign-visual .case__thumbs img {
+  width: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #f4eedf;
+}
+
+.voice-guide {
+  position: fixed;
+  right: 24px;
+  top: 104px;
+  z-index: 220;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: rgba(250, 246, 238, 0.96);
+  box-shadow: 0 10px 30px rgba(44, 38, 24, 0.12);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+  cursor: pointer;
+}
+.voice-guide__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.voice-guide__copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+.voice-guide__copy strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.voice-guide__copy span {
+  margin-top: 3px;
+  font-size: 0.62rem;
+  color: var(--text-faint);
+}
+.voice-guide.is-speaking .voice-guide__icon {
+  animation: voicePulse 1.2s ease-in-out infinite;
+}
+@keyframes voicePulse {
+  50% { box-shadow: 0 0 0 7px rgba(166, 124, 46, 0.18); }
+}
+
 /* Client stores grid */
 .stores-portfolio {
   margin-top: 72px;
@@ -1506,6 +1602,20 @@ body.is-lightbox-open { overflow: hidden; }
   cursor: pointer;
 }
 .btn:disabled { opacity: 0.6; cursor: wait; }
+
+@media (max-width: 768px) {
+  .voice-guide {
+    right: 12px;
+    top: 96px;
+  }
+  .voice-guide__copy span { display: none; }
+  .campaign-actions { align-items: stretch; }
+  .campaign-actions .btn,
+  .campaign-download {
+    width: 100%;
+    justify-content: center;
+  }
+}
 
 @media (max-width: 1024px) {
   .hero__layout {

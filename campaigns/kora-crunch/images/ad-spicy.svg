@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs><radialGradient id="r"><stop stop-color="#c34b32"/><stop offset="1" stop-color="#64150f"/></radialGradient><filter id="s"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-opacity=".35"/></filter></defs>
+  <rect width="1080" height="1080" fill="url(#r)"/>
+  <circle cx="820" cy="300" r="260" fill="#ffb84d" opacity=".12"/>
+  <g transform="translate(730 710)" filter="url(#s)">
+    <rect x="-180" y="-440" width="360" height="620" rx="22" fill="#f6efdc"/>
+    <rect x="-160" y="-420" width="320" height="580" rx="12" fill="#9f2f24" stroke="#d7a928" stroke-width="4"/>
+    <text y="-260" text-anchor="middle" fill="#f6efdc" font-family="Georgia" font-size="48" font-weight="bold">KORA</text>
+    <text y="-205" text-anchor="middle" fill="#d7a928" font-family="Georgia" font-size="38" font-weight="bold">CRUNCH</text>
+    <text y="-100" text-anchor="middle" fill="#f6efdc" font-family="Arial" font-size="18" letter-spacing="3">SPICY PEPPER</text>
+  </g>
+  <g fill="#d99e25" transform="translate(320 620)"><ellipse rx="240" ry="70" transform="rotate(-12)"/><ellipse cx="180" cy="-190" rx="220" ry="62" transform="rotate(28)"/></g>
+  <path d="M100 760 C90 590 230 500 310 390 C335 520 260 650 100 760Z" fill="#a93d24" stroke="#e06b36" stroke-width="18"/>
+  <path d="M180 720 C300 620 400 620 470 760 C340 820 250 810 180 720Z" fill="#dc4d2f"/>
+  <text x="90" y="150" fill="#f6efdc" font-family="Georgia" font-size="72" font-weight="bold">Bold Crunch.</text>
+  <text x="90" y="225" fill="#f2c44e" font-family="Georgia" font-size="72" font-weight="bold">Spicy Kick.</text>
+  <text x="94" y="300" fill="#fff1d4" font-family="Arial" font-size="28">A little heat makes every bite better.</text>
+  <rect x="90" y="930" width="270" height="58" rx="29" fill="#d7a928"/>
+  <text x="225" y="970" text-anchor="middle" fill="#64150f" font-family="Arial" font-size="24" font-weight="bold" letter-spacing="3">SHOP NOW</text>
+</svg>

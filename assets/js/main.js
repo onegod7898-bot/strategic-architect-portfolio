@@ -548,4 +548,79 @@
       }
     });
   }
+
+  const voiceGuide = document.getElementById('voiceGuide');
+  if (voiceGuide && 'speechSynthesis' in window) {
+    let voiceEnabled = false;
+    let currentSection = '';
+
+    function getEnglishFemaleVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      const femaleNames = /Sonia|Susan|Zira|Hazel|Jenny|Aria|Samantha|Victoria|Serena|Karen|Martha|Female/i;
+      return voices.find((voice) => voice.lang?.toLowerCase().startsWith('en-gb') && femaleNames.test(voice.name))
+        || voices.find((voice) => voice.lang?.toLowerCase().startsWith('en') && femaleNames.test(voice.name))
+        || voices.find((voice) => voice.lang?.toLowerCase().startsWith('en-gb'))
+        || voices.find((voice) => voice.lang?.toLowerCase().startsWith('en'));
+    }
+
+    function narrate(text) {
+      if (!voiceEnabled || !text.trim()) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voice = getEnglishFemaleVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice?.lang || 'en-GB';
+      utterance.rate = 0.92;
+      utterance.pitch = 1.05;
+      utterance.volume = 1;
+      utterance.onstart = () => voiceGuide.classList.add('is-speaking');
+      utterance.onend = () => voiceGuide.classList.remove('is-speaking');
+      utterance.onerror = () => voiceGuide.classList.remove('is-speaking');
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function sectionText(section) {
+      const heading = section.querySelector('h1, h2, h3')?.textContent?.trim();
+      const lead = section.querySelector('.section__lead, .hero__sub, .case__desc')?.textContent?.trim();
+      if (!heading) return '';
+      return lead ? `${heading}. ${lead}` : heading;
+    }
+
+    voiceGuide.addEventListener('click', () => {
+      if (!voiceEnabled) {
+        voiceEnabled = true;
+        voiceGuide.setAttribute('aria-pressed', 'true');
+        voiceGuide.setAttribute('aria-label', 'Stop English voice guide');
+        voiceGuide.querySelector('.voice-guide__copy strong').textContent = 'Voice guide on';
+        voiceGuide.querySelector('.voice-guide__copy span').textContent = 'Stop narration';
+        narrate('Welcome to The Strategic Architect. I will guide you as you explore the page.');
+      } else {
+        voiceEnabled = false;
+        window.speechSynthesis.cancel();
+        voiceGuide.classList.remove('is-speaking');
+        voiceGuide.setAttribute('aria-pressed', 'false');
+        voiceGuide.setAttribute('aria-label', 'Start English voice guide');
+        voiceGuide.querySelector('.voice-guide__copy strong').textContent = 'Voice guide';
+        voiceGuide.querySelector('.voice-guide__copy span').textContent = 'Start English narration';
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const guidedSections = document.querySelectorAll('section, article[id]');
+      const voiceObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || !voiceEnabled) return;
+          const text = sectionText(entry.target);
+          if (!text || text === currentSection) return;
+          currentSection = text;
+          narrate(text);
+        });
+      }, { threshold: 0.55 });
+      guidedSections.forEach((section) => voiceObserver.observe(section));
+    }
+
+    window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+  } else if (voiceGuide) {
+    voiceGuide.hidden = true;
+  }
 })();
