@@ -553,6 +553,9 @@
   if (voiceGuide && 'speechSynthesis' in window) {
     let voiceEnabled = false;
     let currentSection = '';
+    let hoverTimer = null;
+    let lastNarratedKey = '';
+    let hoverCooldown = false;
 
     function getEnglishFemaleVoice() {
       const voices = window.speechSynthesis.getVoices();
@@ -586,6 +589,68 @@
       return lead ? `${heading}. ${lead}` : heading;
     }
 
+    function cleanVoiceText(text) {
+      return String(text || '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 260);
+    }
+
+    function describeElement(element) {
+      if (!element || element === document.body || element === document.documentElement) return '';
+
+      if (element.matches('input, textarea, select')) {
+        const label = element.labels?.length
+          ? Array.from(element.labels).map((item) => item.textContent).join(' ')
+          : element.getAttribute('aria-label');
+        return cleanVoiceText(`${label || element.placeholder || element.name || 'Form control'}${element.value ? '. Current value: ' + element.value : ''}`);
+      }
+
+      const label = element.getAttribute('aria-label')
+        || element.dataset.proofCaption
+        || element.dataset.voice
+        || element.getAttribute('title');
+      if (label) return cleanVoiceText(label);
+
+      if (element.matches('img')) {
+        return cleanVoiceText(element.alt || 'Image');
+      }
+
+      if (element.matches('summary')) {
+        return cleanVoiceText(`Question: ${element.textContent}`);
+      }
+
+      if (element.matches('a, button')) {
+        return cleanVoiceText(element.textContent || element.getAttribute('title') || 'Clickable control');
+      }
+
+      if (element.matches('article, .case, .store-card')) {
+        const heading = element.querySelector('h1, h2, h3, h4')?.textContent;
+        const description = element.querySelector('.case__desc, .store-card p, .founder__bio')?.textContent;
+        return cleanVoiceText([heading, description].filter(Boolean).join('. '));
+      }
+
+      return cleanVoiceText(element.textContent);
+    }
+
+    function narratedEvent(prefix, element) {
+      if (!voiceEnabled) return;
+      if (element.closest('#voiceGuide')) return;
+      const text = describeElement(element);
+      if (!text) return;
+      const key = prefix + ':' + text;
+      if (key === lastNarratedKey) return;
+      lastNarratedKey = key;
+      narrate(prefix + ': ' + text);
+    }
+
+    function findVoiceTarget(target) {
+      return target.closest(
+        '[data-voice], [aria-label], [data-proof-caption], h1, h2, h3, h4, p, a, button, summary, input, textarea, select, img, article, li, details, .case__stat, .store-card__tag, .store-card__meta, .svc-item, .process__item, .faq__item'
+      );
+    }
+
     voiceGuide.addEventListener('click', () => {
       if (!voiceEnabled) {
         voiceEnabled = true;
@@ -615,9 +680,39 @@
           currentSection = text;
           narrate(text);
         });
-      }, { threshold: 0.55 });
+      }, { threshold: 0.35 });
       guidedSections.forEach((section) => voiceObserver.observe(section));
     }
+
+    document.addEventListener('pointerover', (event) => {
+      if (!voiceEnabled) return;
+      const target = findVoiceTarget(event.target);
+      if (!target) return;
+      window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => {
+        if (!voiceEnabled || hoverCooldown) return;
+        narratedEvent('You are now viewing', target);
+        hoverCooldown = true;
+        window.setTimeout(() => { hoverCooldown = false; }, 700);
+      }, 380);
+    });
+
+    document.addEventListener('pointerout', (event) => {
+      if (!event.relatedTarget) return;
+      window.clearTimeout(hoverTimer);
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (!voiceEnabled) return;
+      const target = findVoiceTarget(event.target);
+      if (target) narratedEvent('Focused', target);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!voiceEnabled) return;
+      const target = findVoiceTarget(event.target);
+      if (target) narratedEvent('Selected', target);
+    }, true);
 
     window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
   } else if (voiceGuide) {
