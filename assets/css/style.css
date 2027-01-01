@@ -1063,7 +1063,7 @@ body.is-lightbox-open { overflow: hidden; }
 }
 .custom-work-grid {
   display: grid;
-  grid-template-columns: minmax(0, 420px);
+  grid-template-columns: repeat(2, minmax(0, 420px));
   gap: 28px;
 }
 .store-card {
@@ -1660,6 +1660,7 @@ body.is-lightbox-open { overflow: hidden; }
   .about__grid, .case__grid, .case--flip .case__grid { grid-template-columns: 1fr; }
   .case--flip .case__grid { direction: ltr; }
   .stores-grid { grid-template-columns: 1fr 1fr; }
+  .custom-work-grid { grid-template-columns: 1fr 1fr; }
   .contra-project-grid { grid-template-columns: 1fr 1fr; }
   .process__grid { grid-template-columns: 1fr 1fr; }
   .testi-featured, .testi-grid, .review-invite { grid-template-columns: 1fr; }
@@ -1671,6 +1672,7 @@ body.is-lightbox-open { overflow: hidden; }
 
 @media (max-width: 768px) {
   .contra-project-grid { grid-template-columns: 1fr; }
+  .custom-work-grid { grid-template-columns: 1fr; }
   .menu {
     position: fixed;
     inset: var(--header-h) 0 auto;
