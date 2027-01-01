@@ -1037,6 +1037,21 @@ body.is-lightbox-open { overflow: hidden; }
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
+.contra-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 72px;
+}
+.contra-project-grid .store-card__thumb {
+  aspect-ratio: 16 / 9;
+}
+.contra-project-grid .store-card__thumb img {
+  object-position: center;
+}
+.contra-project-grid .proof-thumb__zoom {
+  pointer-events: none;
+}
 .custom-work-grid {
   display: grid;
   grid-template-columns: minmax(0, 420px);
@@ -1636,6 +1651,7 @@ body.is-lightbox-open { overflow: hidden; }
   .about__grid, .case__grid, .case--flip .case__grid { grid-template-columns: 1fr; }
   .case--flip .case__grid { direction: ltr; }
   .stores-grid { grid-template-columns: 1fr 1fr; }
+  .contra-project-grid { grid-template-columns: 1fr 1fr; }
   .process__grid { grid-template-columns: 1fr 1fr; }
   .testi-featured, .testi-grid, .review-invite { grid-template-columns: 1fr; }
   .review-form__grid { grid-template-columns: 1fr; gap: 0; }
@@ -1645,6 +1661,7 @@ body.is-lightbox-open { overflow: hidden; }
 }
 
 @media (max-width: 768px) {
+  .contra-project-grid { grid-template-columns: 1fr; }
   .menu {
     position: fixed;
     inset: var(--header-h) 0 auto;
