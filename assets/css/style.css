@@ -1043,6 +1043,9 @@ body.is-lightbox-open { overflow: hidden; }
   gap: 28px;
   margin-bottom: 72px;
 }
+.contra-project-grid--wix {
+  grid-template-columns: minmax(0, 420px);
+}
 .contra-project-grid .store-card__thumb {
   aspect-ratio: 16 / 9;
 }
