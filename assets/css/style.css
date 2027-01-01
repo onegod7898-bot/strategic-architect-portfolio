@@ -1049,6 +1049,9 @@ body.is-lightbox-open { overflow: hidden; }
 .contra-project-grid--godaddy {
   grid-template-columns: minmax(0, 420px);
 }
+.contra-project-grid--custom {
+  grid-template-columns: minmax(0, 420px);
+}
 .contra-project-grid .store-card__thumb {
   aspect-ratio: 16 / 9;
 }
